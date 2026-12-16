@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f6e">
+  <title>Greenleaf Pharmacy | Care made simple</title>
+  <style>
+    :root {
+      --green: #087f6e;
+      --green-dark: #075c51;
+      --mint: #e9f7f2;
+      --ink: #19312d;
+      --muted: #647873;
+      --line: #e2ece8;
+      --white: #fff;
+      --orange: #f2a65a;
+      --shadow: 0 14px 40px rgba(19, 61, 52, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fbfdfc; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      background: var(--green-dark); color: #eafff8; text-align: center;
+      padding: 9px 16px; font-size: .86rem;
+    }
+    header {
+      background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav {
+      width: min(1160px, calc(100% - 36px)); margin: auto; height: 76px;
+      display: flex; align-items: center; gap: 30px;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 1.2rem; }
+    .brand-mark {
+      display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px;
+      color: white; background: var(--green); font-size: 1.25rem;
+    }
+    .brand small { display: block; color: var(--muted); font-size: .68rem; font-weight: 600; letter-spacing: .08em; }
+    .links { display: flex; gap: 24px; margin-left: auto; color: #47615b; font-size: .92rem; }
+    .links a:hover { color: var(--green); }
+    .cart-button, .primary, .secondary {
+      border: 0; border-radius: 12px; padding: 12px 17px; font-weight: 700;
+    }
+    .cart-button, .primary { background: var(--green); color: white; }
+    .cart-button:hover, .primary:hover { background: var(--green-dark); }
+    .hero-wrap { background: linear-gradient(135deg, #f0faf6 0%, #fbfdfc 65%); }
+    .hero {
+      width: min(1160px, calc(100% - 36px)); margin: auto; min-height: 470px;
+      display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 40px;
+      padding: 55px 0;
+    }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -.055em; margin: 15px 0; }
+    .hero p { color: var(--muted); font-size: 1.08rem; line-height: 1.7; max-width: 520px; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .secondary { background: white; border: 1px solid var(--line); color: var(--ink); }
+    .hero-note { color: var(--muted); font-size: .82rem; margin-top: 20px; }
+    .hero-art {
+      min-height: 330px; border-radius: 32px; background:
+        radial-gradient(circle at 78% 24%, #f9c98d 0 8%, transparent 8.5%),
+        radial-gradient(circle at 25% 85%, #b5e4d1 0 17%, transparent 17.5%),
+        linear-gradient(145deg, #d9f2e9, #a5dac8);
+      position: relative; display: grid; place-items: center; overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.4); }
+    .hero-art:before { width: 250px; height: 250px; top: -100px; left: -70px; }
+    .hero-art:after { width: 180px; height: 180px; right: -50px; bottom: -55px; }
+    .bottle {
+      width: 155px; height: 205px; border-radius: 25px 25px 34px 34px; background: white;
+      box-shadow: 0 28px 50px rgba(14,91,73,.18); position: relative; z-index: 1;
+      display: grid; place-items: center; transform: rotate(-7deg);
+    }
+    .bottle:before { content: ""; position: absolute; width: 78px; height: 32px; top: -25px; background: var(--green); border-radius: 9px 9px 3px 3px; }
+    .bottle-label { width: 100%; background: var(--mint); text-align: center; padding: 20px 8px; color: var(--green-dark); }
+    .bottle-label strong { font-size: 1.3rem; display: block; }
+    .bottle-label span { font-size: .72rem; }
+    .floating-card {
+      position: absolute; z-index: 2; background: white; padding: 14px 17px; border-radius: 15px;
+      box-shadow: var(--shadow); font-size: .84rem; font-weight: 700;
+    }
+    .floating-card.one { left: 8%; top: 18%; }
+    .floating-card.two { right: 7%; bottom: 16%; }
+    .floating-card span { color: var(--green); }
+    .trust-row {
+      width: min(1160px, calc(100% - 36px)); margin: -20px auto 0; position: relative;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .trust-item { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 17px; box-shadow: 0 8px 24px rgba(19,61,52,.04); }
+    .trust-item b { display: block; margin-bottom: 4px; }
+    .trust-item span { color: var(--muted); font-size: .83rem; }
+    main { width: min(1160px, calc(100% - 36px)); margin: 75px auto; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.04em; }
+    .section-heading p { color: var(--muted); margin: 8px 0 0; }
+    .search {
+      border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px 15px;
+      min-width: min(290px, 100%); outline-color: var(--green);
+    }
+    .filters { display: flex; gap: 9px; flex-wrap: wrap; margin: 22px 0; }
+    .filter {
+      border: 1px solid var(--line); background: white; color: #48615a;
+      border-radius: 999px; padding: 9px 15px; font-weight: 650;
+    }
+    .filter.active, .filter:hover { color: white; background: var(--green); border-color: var(--green); }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .product {
+      background: white; border: 1px solid var(--line); border-radius: 19px; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-art { height: 165px; display: grid; place-items: center; font-size: 4rem; background: var(--mint); }
+    .product:nth-child(4n+2) .product-art { background: #fff3e6; }
+    .product:nth-child(4n+3) .product-art { background: #edf0ff; }
+    .product:nth-child(4n+4) .product-art { background: #fcebf0; }
+    .product-info { padding: 16px; }
+    .tag { color: var(--green); font-size: .72rem; text-transform: uppercase; font-weight: 800; letter-spacing: .08em; }
+    .product h3 { margin: 8px 0 5px; font-size: 1rem; }
+    .product p { margin: 0; color: var(--muted); font-size: .83rem; min-height: 35px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 8px; }
+    .price { font-weight: 800; }
+    .add {
+      border: 0; border-radius: 10px; padding: 9px 12px; color: white; background: var(--green); font-weight: 700;
+    }
+    .empty { grid-column: 1/-1; color: var(--muted); padding: 30px; text-align: center; }
+    .prescription {
+      margin-top: 75px; border-radius: 25px; padding: 35px; display: flex; align-items: center;
+      justify-content: space-between; gap: 25px; background: #173d36; color: white;
+    }
+    .prescription h2 { max-width: 590px; }
+    .prescription p { color: #c5ddd5; line-height: 1.6; max-width: 620px; }
+    .prescription .primary { background: #f2b66d; color: #173d36; white-space: nowrap; }
+    .care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .care-card { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: white; }
+    .care-card .icon { font-size: 1.7rem; }
+    .care-card h3 { margin: 12px 0 7px; }
+    .care-card p { color: var(--muted); line-height: 1.55; margin: 0; font-size: .9rem; }
+    footer { background: #f0f7f4; padding: 35px 18px; color: var(--muted); text-align: center; font-size: .85rem; }
+    footer strong { color: var(--ink); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 20; background: #173d36; color: white;
+      padding: 14px 18px; border-radius: 12px; box-shadow: var(--shadow); display: none;
+    }
+    @media (max-width: 850px) {
+      .links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { min-height: 280px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .trust-row { grid-template-columns: 1fr; }
+      .prescription { align-items: flex-start; flex-direction: column; }
+      .care-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .nav { width: min(100% - 24px, 1160px); gap: 10px; }
+      .brand { font-size: 1rem; }
+      .cart-button { padding: 10px 12px; margin-left: auto; }
+      .hero, main { width: calc(100% - 28px); }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .search { width: 100%; }
+      .products { grid-template-columns: 1fr; }
+      .product-art { height: 150px; }
+      .prescription { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Your health matters. Friendly pharmacy care, made simple.</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <span class="brand-mark">✚</span>
+        <span>Greenleaf<small>PHARMACY & WELLNESS</small></span>
+      </a>
+      <div class="links">
+        <a href="#shop">Shop</a>
+        <a href="#prescriptions">Prescriptions</a>
+        <a href="#care">Health services</a>
+      </div>
+      <button class="cart-button" id="cartButton" type="button">Basket (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A little more care, every day</div>
+        <h1>Good health starts with feeling cared for.</h1>
+        <p>Find everyday wellness essentials and helpful pharmacy services in one welcoming place.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#shop">Explore products</a>
+          <a class="secondary" href="#care">How we can help</a>
+        </div>
+        <div class="hero-note">Demo storefront for learning. Product listings are examples only.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a pharmacy bottle">
+        <div class="floating-card one">🌿 Thoughtful care<br><span>for everyday wellness</span></div>
+        <div class="bottle"><div class="bottle-label"><strong>GL</strong><span>CARE & WELLNESS</span></div></div>
+        <div class="floating-card two">✓ Here for you<br><span>every step of the way</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-row">
+    <div class="trust-item"><b>🌱 Everyday essentials</b><span>Wellness products for daily routines</span></div>
+    <div class="trust-item"><b>💬 Friendly guidance</b><span>Speak with a qualified pharmacist</span></div>
+    <div class="trust-item"><b>🔒 Your privacy matters</b><span>Keep personal health details private</span></div>
+  </div>
+
+  <main>
+    <section id="shop">
+      <div class="section-heading">
+        <div>
+          <h2>Popular essentials</h2>
+          <p>Browse sample products in our class project storefront.</p>
+        </div>
+        <input class="search" id="searchInput" type="search" placeholder="Search products…" aria-label="Search products">
+      </div>
+      <div class="filters" id="filters" aria-label="Product categories"></div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="prescription" id="prescriptions">
+      <div>
+        <div class="eyebrow" style="color:#9ce2c8">Prescription support</div>
+        <h2>Need help with a prescription?</h2>
+        <p>For this demo, the button shows a reminder to contact a licensed pharmacy directly. Do not enter or upload real medical information on this sample site.</p>
+      </div>
+      <button class="primary" type="button" id="prescriptionButton">Prescription information</button>
+    </section>
+
+    <section id="care" style="margin-top:75px">
+      <div class="section-heading">
+        <div>
+          <h2>Care beyond the counter</h2>
+          <p>Helpful support for your everyday wellbeing.</p>
+        </div>
+      </div>
+      <div class="care-grid">
+        <article class="care-card"><div class="icon">🩺</div><h3>Talk to a pharmacist</h3><p>Ask a qualified professional about medicines and health concerns.</p></article>
+        <article class="care-card"><div class="icon">💊</div><h3>Medication guidance</h3><p>Get clear instructions from a pharmacist about medicines prescribed to you.</p></article>
+        <article class="care-card"><div class="icon">💚</div><h3>Wellness essentials</h3><p>Explore everyday items that can support your personal wellness routine.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Greenleaf Pharmacy</strong> · Demo website for a learning project<br>
+    Sample products and prices only. This site does not provide medical advice or process real orders.
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { name: "Daily Wellness Multivitamin", category: "Vitamins", detail: "A sample everyday wellness product.", price: 4200, icon: "🌿" },
+      { name: "Gentle Skin Moisturiser", category: "Personal care", detail: "A simple skincare routine essential.", price: 3500, icon: "🧴" },
+      { name: "Reusable Hot & Cold Pack", category: "First aid", detail: "A reusable comfort item for home.", price: 2800, icon: "🩹" },
+      { name: "Digital Thermometer", category: "First aid", detail: "A household temperature checking device.", price: 5500, icon: "🌡️" },
+      { name: "Hydration Water Bottle", category: "Wellness", detail: "A reminder to keep water close by.", price: 6200, icon: "💧" },
+      { name: "Aloe Hand Cleanser", category: "Personal care", detail: "A convenient hand hygiene product.", price: 1800, icon: "🫧" },
+      { name: "Vitamin C Supplement", category: "Vitamins", detail: "Example supplement listing for the demo.", price: 3000, icon: "🍊" },
+      { name: "Compact First Aid Kit", category: "First aid", detail: "A small kit for basic household supplies.", price: 7500, icon: "🧰" }
+    ];
+
+    const categories = ["All", ...new Set(products.map(product => product.category))];
+    let activeCategory = "All";
+    let cartCount = 0;
+
+    const productArea = document.getElementById("products");
+    const filterArea = document.getElementById("filters");
+    const searchInput = document.getElementById("searchInput");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.display = "block";
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.style.display = "none", 2800);
+    }
+
+    function renderFilters() {
+      filterArea.innerHTML = categories.map(category =>
+        `<button class="filter ${category === activeCategory ? "active" : ""}" type="button" data-category="${category}">${category}</button>`
+      ).join("");
+
+      filterArea.querySelectorAll(".filter").forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.category;
+          renderFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(product => {
+        const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+        const matchesSearch = `${product.name} ${product.detail} ${product.category}`.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        productArea.innerHTML = '<div class="empty">No sample products match that search. Try another word.</div>';
+        return;
+      }
+
+      productArea.innerHTML = filtered.map(product => `
+        <article class="product">
+          <div class="product-art" aria-hidden="true">${product.icon}</div>
+          <div class="product-info">
+            <div class="tag">${product.category}</div>
+            <h3>${product.name}</h3>
+            <p>${product.detail}</p>
+            <div class="product-bottom">
+              <span class="price">₦${product.price.toLocaleString("en-NG")}</span>
+              <button class="add" type="button" data-name="${product.name}">Add</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      productArea.querySelectorAll(".add").forEach(button => {
+        button.addEventListener("click", () => {
+          cartCount += 1;
+          document.getElementById("cartCount").textContent = cartCount;
+          showToast(`${button.dataset.name} added to your demo basket.`);
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    document.getElementById("cartButton").addEventListener("click", () => {
+      showToast(`Your demo basket has ${cartCount} item${cartCount === 1 ? "" : "s"}.`);
+    });
+    document.getElementById("prescriptionButton").addEventListener("click", () => {
+      showToast("For real prescriptions, contact a licensed pharmacy directly.");
+    });
+
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
